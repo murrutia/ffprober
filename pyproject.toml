@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ffprober"
+version = "0.1.0"
+description = "Wrapper Python typé autour de ffprobe : analyse de fichiers media, toutes pistes confondues."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mickael Urrutia", email = "mickael.urrutia@gmail.com" }]
+keywords = ["ffprobe", "ffmpeg", "video", "audio", "metadata"]
+dependencies = []
+
+[project.optional-dependencies]
+dates = ["python-dateutil"]
+dev = ["pytest"]
+
+[project.scripts]
+ffprober = "ffprober.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ffprober"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
